@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Pro – modern multi‑step auth</title>
+    <!-- Fonts & Icons (Inter + Font Awesome) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../Auth page/css/style.css">
+ 
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="bg-circle circle-3"></div>
+        <div class="bg-circle circle-4"></div>
+    </div>
+
+    <div class="auth-container">
+        <!-- LEFT: branding (unchanged) -->
+        <div class="auth-brand">
+            <div class="brand-logo"><i class="fas fa-calendar-alt"></i><span>Event Pro</span></div>
+            <div class="brand-content">
+                <h1 class="brand-title">Welcome to the<br><span>Future of Events</span></h1>
+            </div>
+            <div class="brand-footer"><span>© 2025 Event Pro</span><a href="#"><i class="fas fa-arrow-right"></i> Learn more</a></div>
+        </div>
+
+        <!-- RIGHT: auth forms with tabs + multi-step register -->
+        <div class="auth-forms">
+            <!-- tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')"><i class="fas fa-lock"></i> Login</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')"><i class="fas fa-user-plus"></i> Register</button>
+            </div>
+
+            <!-- LOGIN FORM (simple, original) -->
+            <div id="loginForm" class="auth-form active">
+                <h2 class="form-title">Welcome Back! 👋</h2>
+                <p class="form-subtitle">Login to access your dashboard</p>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group"><i class="fas fa-envelope input-icon"></i><input type="email" class="form-input" id="loginEmail" placeholder="Email" required></div>
+                    <div class="form-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="form-input" id="loginPassword" placeholder="Password" required>
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword('loginPassword', this)"></i>
+                    </div>
+                    <div class="form-checkbox" style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem;">
+                        <input type="checkbox" id="rememberMe"><label for="rememberMe">Remember me</label>
+                        <a href="#" style="margin-left:auto;" onclick="openResetModal(event); return false;">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                </form>
+                <div class="auth-footer">Don't have an account? <a href="#" onclick="switchAuthTab('register')">Sign up</a></div>
+            </div>
+
+            <!-- REGISTER FORM – 4‑STEP (fixed height) -->
+            <div id="registerForm" class="auth-form">
+                <!-- step progress -->
+                <div class="step-progress" id="stepProgress">
+                    <div class="step-item active" id="step1Indicator">1<span class="step-label">Role</span></div>
+                    <div class="step-item" id="step2Indicator">2<span class="step-label">Name & age</span></div>
+                    <div class="step-item" id="step3Indicator">3<span class="step-label">Email & pwd</span></div>
+                    <div class="step-item" id="step4Indicator">4<span class="step-label">Verification</span></div>
+                </div>
+
+                <!-- STEP 1: choose account type (with organiser extra) -->
+                <div id="step1" class="step-panel active">
+                    <h2 class="form-title">Your role</h2>
+                    <p class="form-subtitle">Tell us how you'll use Event Pro</p>
+                    <div class="role-selector">
+                        <div class="role-card selected" id="roleUserStep" onclick="selectRoleStep('user')">
+                            <span class="role-badge">Most Popular</span>
+                            <div class="role-icon"><i class="fas fa-calendar-alt"></i></div>
+                            <h4>Event Organizer</h4>
+                            <p>Create & manage events</p>
+                        </div>
+                        <div class="role-card" id="roleOrganiserStep" onclick="selectRoleStep('organiser')">
+                            <div class="role-icon"><i class="fas fa-briefcase"></i></div>
+                            <h4>Professional</h4>
+                            <p>Photographer, caterer, etc.</p>
+                        </div>
+                    </div>
+                    <!-- organiser extra fields (optional) -->
+                    <div id="organiserFieldsStep" class="organiser-fields" style="display: none;">
+                        <div class="organiser-fields-title"><i class="fas fa-briefcase"></i> Professional info (optional)</div>
+                        <div class="form-group">
+                            <i class="fas fa-tag input-icon"></i>
+                            <select class="form-input" id="professionStep">
+                                <option value="">Loading professions...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="navigation-buttons">
+                        <div></div>
+                        <button class="btn btn-primary" onclick="nextStep()">Suivant <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: first name, last name, age -->
+                <div id="step2" class="step-panel">
+                    <h2 class="form-title">About you</h2>
+                    <p class="form-subtitle">Enter your name and age</p>
+                    <div class="form-row">
+                        <div class="form-group"><i class="fas fa-user input-icon"></i><input type="text" class="form-input" id="step2FirstName" placeholder="First name"></div>
+                        <div class="form-group"><i class="fas fa-user input-icon"></i><input type="text" class="form-input" id="step2LastName" placeholder="Last name"></div>
+                    </div>
+                    <div class="form-group"><i class="fas fa-calendar input-icon"></i><input type="number" class="form-input" id="step2Age" placeholder="Age" min="1" max="120"></div>
+                    <div class="navigation-buttons">
+                        <button class="btn btn-outline" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary" onclick="nextStep()">Suivant <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: email, password, confirm + terms -->
+                <div id="step3" class="step-panel">
+                    <h2 class="form-title">Security</h2>
+                    <p class="form-subtitle">Email and strong password</p>
+                    <div class="form-group"><i class="fas fa-envelope input-icon"></i><input type="email" class="form-input" id="step3Email" placeholder="Email"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="form-input" id="step3Password" placeholder="Password">
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword('step3Password', this)"></i>
+                        </div>
+                        <div class="form-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="form-input" id="step3Confirm" placeholder="Confirm">
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword('step3Confirm', this)"></i>
+                        </div>
+                    </div>
+                    <!-- simple terms checkbox -->
+                    <div style="display:flex; align-items:center; gap:0.5rem; margin:1.2rem 0;">
+                        <input type="checkbox" id="step3Terms"> <label for="step3Terms">I accept <a href="#" onclick="showToast('Terms modal (demo)','info'); return false;">terms</a></label>
+                    </div>
+                    <div class="navigation-buttons">
+                        <button class="btn btn-outline" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary" onclick="nextStep()">Suivant <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: verification code -->
+                <div id="step4" class="step-panel">
+                    <h2 class="form-title">Check email</h2>
+                    <p class="form-subtitle">Enter the 6‑digit code sent to your inbox</p>
+                    <div class="verification-code">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 4, 1)">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 4, 2)">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 4, 3)">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 4, 4)">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 4, 5)">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 4, 6)">
+                    </div>
+                    <div class="navigation-buttons">
+                        <button class="btn btn-outline" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-primary" onclick="completeRegistration()"><i class="fas fa-check"></i> Verify & create</button>
+                    </div>
+                    <div class="auth-footer"><a href="#" onclick="showToast('New code sent (demo)','success'); return false;">Resend code</a></div>
+                </div>
+
+                <!-- hidden role storage -->
+                <input type="hidden" id="selectedRoleStep" value="user">
+            </div>
+        </div>
+    </div>
+    
+    <!-- FORGOT PASSWORD MODAL -->
+    <div class="modal" id="resetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reset password</h3>
+                <button class="modal-close" onclick="closeResetModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Step 1: Request email -->
+                <div id="resetStep1" class="reset-step active">
+                    <p class="form-subtitle" style="margin-bottom:1.5rem;">Enter your email address and we'll send you a verification code.</p>
+                    <div class="form-group">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" class="form-input" id="resetEmail" placeholder="Your email address">
+                    </div>
+                    <button class="btn btn-primary" style="width:100%;" onclick="sendResetCode()">Send code</button>
+                </div>
+                
+                <!-- Step 2: Verify code and new password -->
+                <div id="resetStep2" class="reset-step">
+                    <p class="form-subtitle" style="margin-bottom:1.5rem;">Enter the 6-digit code and your new password.</p>
+                    <div class="verification-code" style="margin:1rem 0;">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 5, 1, 'reset')">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 5, 2, 'reset')">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 5, 3, 'reset')">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 5, 4, 'reset')">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 5, 5, 'reset')">
+                        <input type="text" class="code-input" maxlength="1" oninput="moveFocus(this, 5, 6, 'reset')">
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="form-input" id="newPassword" placeholder="New password">
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword('newPassword', this)"></i>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="form-input" id="confirmNewPassword" placeholder="Confirm new password">
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword('confirmNewPassword', this)"></i>
+                    </div>
+                    <button class="btn btn-primary" style="width:100%;" onclick="resetPassword()">Reset password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../Auth page/js/script.js"></script>
+</body>
+</html>

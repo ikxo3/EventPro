@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+        <link rel="icon" type="image/png" href="../Landing page/images/logo/logo.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Pro | Organiser Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <!-- html2canvas for certificate generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- Chart.js for statistics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+ <link rel="stylesheet" href="../Organizer page/css/style.css">
+</head>
+<body>
+    <video autoplay muted loop playsinline class="bg-video"> 
+        <source src="../backgroundkk/background.webm" type="video/mp4">
+    </video>
+
+    <div class="dashboard">
+        <!-- ==================== TOP NAV BAR ==================== -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="logo" onclick="showSection('dashboard')">
+                      <img style = "width: 70px;border-radius: 20px;"src="../Landing page/images/logo/logo.png" alt="">
+                    <span>Event Pro</span>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <!-- Search Bar -->
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search events, clients...">
+                    <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+                </div>
+
+                <!-- Notifications -->
+                <div class="notification-container">
+                    <div class="notification-badge" onclick="toggleNotificationsDropdown()">
+                        <i class="far fa-bell"></i>
+                        <span class="badge" id="notificationCount">0</span>
+                    </div>
+                </div>
+
+                <!-- Language Toggle -->
+                <div class="language-selector" onclick="toggleLanguage()">
+                    <i class="fas fa-globe"></i>
+                    <span id="currentLang">EN</span>
+                </div>
+
+                <!-- User Profile -->
+                <div class="user-profile-mini" onclick="logout()">
+                    <div class="user-avatar-mini">AK</div>
+                    <div class="user-info-mini">
+                        <span class="user-name">Ahmed Kadri</span>
+                        <span class="user-role"><i class="fas fa-camera"></i> Photographer</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <main class="main-content">
+            <!-- ==================== MODERN HEADER ==================== -->
+            <header class="modern-header">
+               <div class="header-tabs">
+                    <button class="header-tab active" onclick="showSection('dashboard')">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('portfolio')">
+                        <i class="fas fa-images"></i>
+                        <span>My Portfolio</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('requests')">
+                        <i class="fas fa-inbox"></i>
+                        <span>Requests</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('myEvents')">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>My Events</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('chat')">
+                        <i class="fas fa-comments"></i>
+                        <span>Messages</span>
+                        <span class="badge" style="position: relative; top: -8px; right: 0;" id="chatUnreadBadge">2</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('earnings')">
+                        <i class="fas fa-coins"></i>
+                        <span>Earnings</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('ratings')">
+                        <i class="fas fa-star"></i>
+                        <span>Ratings</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </button>
+
+                </div>
+
+                <div class="wallet-badge" onclick="showSection('earnings')">
+                    <i class="fas fa-coins"></i>
+                    <span id="walletBalance">2,450</span>
+                    <span>Coins</span>
+                </div>
+            </header>
+
+            <!-- ==================== DASHBOARD SECTION ==================== -->
+            <div id="dashboard" class="section active">
+                <div class="section-title">
+                    <h2>Welcome back, Ahmed! 👋</h2>
+                    <span class="view-all" onclick="showSection('portfolio')">Manage Portfolio →</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="showSection('requests')">
+                        <div class="stat-info">
+                            <h3>8</h3>
+                            <p>Pending Requests</p>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card" onclick="showSection('myEvents')">
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Active Events</p>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card" onclick="showSection('earnings')">
+                        <div class="stat-info">
+                            <h3>2,450</h3>
+                            <p>Total Earnings</p>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card" onclick="showSection('ratings')">
+                        <div class="stat-info">
+                            <h3>4.9</h3>
+                            <p>Rating (128 reviews)</p>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top: 2rem;">
+                    <h2>Recent Requests</h2>
+                </div>
+
+                <div class="requests-grid" id="recentRequests"></div>
+
+                <div class="quick-actions" style="margin-top: 2rem;">
+                    <div class="quick-action-card" onclick="showSection('portfolio')">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add Portfolio Item</span>
+                    </div>
+                    <div class="quick-action-card" onclick="showSection('requests')">
+                        <i class="fas fa-inbox"></i>
+                        <span>View All Requests</span>
+                    </div>
+                    <div class="quick-action-card" onclick="showWithdrawModal()">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Withdraw Earnings</span>
+                    </div>
+                    <div class="quick-action-card" onclick="showSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== PORTFOLIO SECTION ==================== -->
+            <div id="portfolio" class="section">
+                <div class="section-title">
+                    <h2>📸 My Portfolio</h2>
+                    <button class="btn btn-primary" onclick="showAddPortfolioModal()">
+                        <i class="fas fa-plus"></i> Add New Work
+                    </button>
+                </div>
+
+                <div class="portfolio-grid" id="portfolioItems">
+                    <!-- Portfolio items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- ==================== REQUESTS SECTION ==================== -->
+            <div id="requests" class="section">
+                <div class="section-title">
+                    <h2>📋 Collaboration Requests</h2>
+                    <div>
+                        <select class="form-control" style="width: auto; display: inline-block;" onchange="filterRequests(this.value)">
+                            <option value="all">All Requests</option>
+                            <option value="pending">Pending</option>
+                            <option value="accepted">Accepted</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="requests-grid" id="allRequests"></div>
+            </div>
+
+            <!-- ==================== MY EVENTS SECTION ==================== -->
+            <div id="myEvents" class="section">
+                <div class="section-title">
+                    <h2> My Events</h2>
+                    <div>
+                        <select class="form-control" style="width: auto; display: inline-block;" onchange="filterMyEvents(this.value)">
+                            <option value="all">All Events</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="ongoing">Ongoing</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="events-grid" id="organiserEvents"></div>
+            </div>
+
+            <!-- ==================== EARNINGS SECTION ==================== -->
+            <div id="earnings" class="section">
+                <div class="section-title">
+                    <h2>💰 My Earnings</h2>
+                </div>
+                
+                <div id="organiserPricing"></div>
+
+                <!-- Earnings Overview -->
+                <div class="earnings-card">
+                    <div class="earnings-header">
+                        <h3>Available Balance</h3>
+                        <div class="earnings-balance">
+                            <span class="amount" id="availableBalance">2,450</span>
+                            <span class="label">Coins</span>
+                        </div>
+                    </div>
+
+                    <div class="earnings-stats">
+                        <div class="earning-stat">
+                            <div class="value" id="totalEarned">4,850</div>
+                            <div class="label">Total Earned</div>
+                        </div>
+                        <div class="earning-stat">
+                            <div class="value" id="pendingEarnings">1,200</div>
+                            <div class="label">Pending</div>
+                        </div>
+                        <div class="earning-stat">
+                            <div class="value" id="withdrawn">1,200</div>
+                            <div class="label">Withdrawn</div>
+                        </div>
+                    </div>
+
+                    <button class="withdraw-btn" onclick="showWithdrawModal()">
+                        <i class="fas fa-money-bill-wave"></i>
+                        Withdraw Earnings
+                    </button>
+                </div>
+
+                <!-- Transaction History -->
+                <div class="section-title" style="margin-top: 2rem;">
+                    <h3>📋 Transaction History</h3>
+                </div>
+
+                <div class="transaction-list" id="organiserTransactions">
+                    <!-- Transactions will be loaded here -->
+                </div>
+            </div>
+
+            <!-- ==================== RATINGS SECTION ==================== -->
+            <div id="ratings" class="section">
+                <div class="section-title">
+                    <h2>⭐ My Ratings & Reviews</h2>
+                </div>
+
+                <div class="ratings-summary">
+                    <div class="rating-overview">
+                        <div class="rating-number">4.9</div>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="rating-count">Based on 128 reviews</div>
+                    </div>
+
+                    <div class="rating-bars">
+                        <div class="rating-bar-item">
+                            <span>5 ★</span>
+                            <div class="rating-bar">
+                                <div class="rating-bar-fill" style="width: 80%"></div>
+                            </div>
+                            <span>102</span>
+                        </div>
+                        <div class="rating-bar-item">
+                            <span>4 ★</span>
+                            <div class="rating-bar">
+                                <div class="rating-bar-fill" style="width: 15%"></div>
+                            </div>
+                            <span>19</span>
+                        </div>
+                        <div class="rating-bar-item">
+                            <span>3 ★</span>
+                            <div class="rating-bar">
+                                <div class="rating-bar-fill" style="width: 4%"></div>
+                            </div>
+                            <span>5</span>
+                        </div>
+                        <div class="rating-bar-item">
+                            <span>2 ★</span>
+                            <div class="rating-bar">
+                                <div class="rating-bar-fill" style="width: 1%"></div>
+                            </div>
+                            <span>1</span>
+                        </div>
+                        <div class="rating-bar-item">
+                            <span>1 ★</span>
+                            <div class="rating-bar">
+                                <div class="rating-bar-fill" style="width: 1%"></div>
+                            </div>
+                            <span>1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reviews-list" id="reviewsList">
+                    <!-- Reviews will be loaded here -->
+                </div>
+            </div>
+            <!-- ==================== CHAT SECTION ==================== -->
+            <div id="chat" class="section">
+                <div class="section-title">
+                    <h2>💬 Messages</h2>
+                </div>
+                
+                <!-- Chat Rooms List -->
+                <div id="chatRoomsList" class="chat-rooms-list">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+                
+                <!-- Active Chat -->
+                <div id="activeChat" class="active-chat" style="display: none;">
+                    <div class="chat-header">
+                        <button class="btn btn-outline btn-sm" onclick="closeChat()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <div id="currentChatTitle" class="chat-title"></div>
+                    </div>
+                    
+                    <div class="chat-messages-container" id="chatMessages">
+                        <!-- Messages will be loaded here -->
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <textarea 
+                            id="chatMessageInput" 
+                            class="form-control" 
+                            rows="1" 
+                            placeholder="Type your message..."
+                            onkeypress="handleChatKeyPress(event)"
+                        ></textarea>
+                        <button class="btn btn-primary" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- ==================== SETTINGS SECTION ==================== -->
+            <div id="settings" class="section">
+                <div class="section-title">
+                    <h2>⚙️ Settings</h2>
+                </div>
+                
+                <div class="settings-container">
+                    <div class="settings-tabs">
+                        <button class="settings-tab active" onclick="showSettingsTab('profile')">
+                            <i class="fas fa-user"></i> Profile
+                        </button>
+                        <button class="settings-tab" onclick="showSettingsTab('notifications')">
+                            <i class="fas fa-bell"></i> Notifications
+                        </button>
+                        <button class="settings-tab" onclick="showSettingsTab('security')">
+                            <i class="fas fa-shield-alt"></i> Security
+                        </button>
+                    </div>
+
+                    <!-- Profile Panel -->
+                    <div class="settings-panel active" id="profile-panel">
+                        <div class="settings-section">
+                            <h3><i class="fas fa-user-circle"></i> Profile Information</h3>
+                            
+                            <div class="avatar-upload">
+                                <div class="avatar-preview" id="avatarPreview">AK</div>
+                                <div class="avatar-actions">
+                                    <button class="btn btn-outline btn-sm" onclick="document.getElementById('avatarUpload').click()">
+                                        <i class="fas fa-upload"></i> Upload
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" onclick="removeAvatar()">
+                                        <i class="fas fa-trash"></i> Remove
+                                    </button>
+                                </div>
+                                <input type="file" id="avatarUpload" style="display: none;" accept="image/*">
+                            </div>
+
+                            <div class="settings-grid">
+                                <div class="settings-item">
+                                    <label>Full Name</label>
+                                    <input type="text" class="form-control" id="profileFullName" value="Ahmed Kadri">
+                                </div>
+                                <div class="settings-item">
+                                    <label>Email</label>
+                                    <input type="email" class="form-control" id="profileEmail" value="ahmed.kadri@example.com">
+                                </div>
+                                <div class="settings-item">
+                                    <label>Phone</label>
+                                    <input type="tel" class="form-control" id="profilePhone" value="+213 123 456 789">
+                                </div>
+                                <div class="settings-item">
+                                    <label>Profession</label>
+                                    <select class="form-control" id="profileProfession">
+                                        <option value="photographer" selected>📸 Photographer</option>
+                                        <option value="videographer">🎥 Videographer</option>
+                                        <option value="host">🎤 Host/MC</option>
+                                        <option value="caterer">🍽️ Caterer</option>
+                                        <option value="decorator">🎈 Decorator</option>
+                                    </select>
+                                </div>
+                                <div class="settings-item" style="grid-column: 1/-1;">
+                                    <label>Bio</label>
+                                    <textarea class="form-control" id="profileBio" rows="3">Professional photographer with 5+ years of experience in weddings, conferences, and corporate events.</textarea>
+                                </div>
+                                <div class="settings-item" style="grid-column: 1/-1;">
+                                    <label style="font-size: 1.1rem; margin-top: 1rem;">
+                                        <i class="fas fa-coins"></i> Pricing Information
+                                    </label>
+                                </div>
+                                <div class="settings-item">
+                                    <label><i class="fas fa-clock"></i> Hourly Rate (Coins/hour)</label>
+                                    <input type="number" class="form-control" id="hourlyRate" min="10" max="1000" value="50" placeholder="e.g., 50">
+                                    <small style="color: rgba(255,255,255,0.6);">How many coins per hour of work?</small>
+                                </div>
+
+                            </div>
+                            <button class="btn btn-primary" onclick="saveProfile()" style="margin-top: 1rem;">Save Changes</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Notifications Panel -->
+                    <div class="settings-panel" id="notifications-panel">
+                        <div class="settings-section">
+                            <h3><i class="fas fa-bell"></i> Notification Settings</h3>
+                            <div class="settings-item toggle">
+                                <label>Email Notifications</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="notifEmail" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-item toggle">
+                                <label>Push Notifications</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="notifPush" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-item toggle">
+                                <label>New Request Alerts</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="notifRequests" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-item toggle">
+                                <label>Payment Updates</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="notifPayments" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <button class="btn btn-primary" onclick="saveNotifications()" style="margin-top: 1rem;">Save Changes</button>
+                        </div>
+                    </div>
+                    <!-- Security Panel -->
+                    <div class="settings-panel" id="security-panel">
+                        <div class="settings-section">
+                            <h3><i class="fas fa-shield-alt"></i> Security</h3>
+                            <div class="settings-item toggle">
+                                <label>Two-Factor Authentication</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="securityTwoFactor">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-item toggle">
+                                <label>Login Alerts</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="securityLoginAlerts" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <h4 style="margin: 2rem 0 1rem; color: white;">Change Password</h4>
+                            <div class="settings-item">
+                                <label>Current Password</label>
+                                <input type="password" class="form-control" id="currentPassword">
+                            </div>
+                            <div class="settings-item">
+                                <label>New Password</label>
+                                <input type="password" class="form-control" id="newPassword" onkeyup="checkPasswordStrength()">
+                                <div class="password-strength">
+                                    <div class="strength-bar">
+                                        <div class="strength-bar-fill" id="strengthBar" style="width: 0%;"></div>
+                                    </div>
+                                    <span class="strength-text" id="strengthText"></span>
+                                </div>
+                            </div>
+                            <div class="settings-item">
+                                <label>Confirm New Password</label>
+                                <input type="password" class="form-control" id="confirmPassword">
+                            </div>
+                            <button class="btn btn-primary" onclick="changePassword()">Change Password</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== ADD PORTFOLIO MODAL ==================== -->
+    <div class="modal" id="addPortfolioModal">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div style="position: sticky; top: 0; background: transparent; padding: 0 0 20px 0; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0;">📸 Add Portfolio Item</h3>
+                <button class="btn btn-outline btn-sm" onclick="closeAddPortfolioModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="addPortfolioForm" onsubmit="addPortfolioItem(event)">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" class="form-control" id="portfolioTitle" placeholder="e.g., Wedding Photography" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select class="form-control" id="portfolioCategory" required>
+                        <option value="">Select category</option>
+                        <option value="wedding">💒 Wedding</option>
+                        <option value="corporate">🏢 Corporate</option>
+                        <option value="conference">🎯 Conference</option>
+                        <option value="party">🎉 Party</option>
+                        <option value="workshop">🔧 Workshop</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="form-control" id="portfolioDescription" rows="3" placeholder="Describe your work..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Images</label>
+                    <input type="file" class="form-control" id="portfolioImage" accept="image/*" multiple required>
+                    <small style="color: rgba(255,255,255,0.6);">
+                        <i class="fas fa-info-circle"></i> You can select multiple images (Max 5MB each, PNG/JPG/JPEG)
+                    </small>
+                    <div id="imagePreviewContainer" style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tags</label>
+                    <input type="text" class="form-control" id="portfolioTags" placeholder="e.g., photography, wedding, professional">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+                    <i class="fas fa-plus-circle"></i> Add to Portfolio
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== WITHDRAW MODAL ==================== -->
+    <div class="modal" id="withdrawModal">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div style="position: sticky; top: 0; background: transparent; padding: 0 0 20px 0; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0;">💰 Withdraw Earnings</h3>
+                <button class="btn btn-outline btn-sm" onclick="closeWithdrawModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div style="padding: 20px 0;">
+                <div style="background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-radius: 15px; margin-bottom: 20px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                    <p style="color: white; margin-bottom: 0.5rem;">Available Balance</p>
+                    <h2 style="color: var(--success); font-size: 2.5rem;">2,450 Coins</h2>
+                </div>
+
+                <form onsubmit="processWithdraw(event)">
+                    <div class="form-group">
+                        <label>Amount to Withdraw</label>
+                        <input type="number" class="form-control" id="withdrawAmount" min="100" max="2450" placeholder="Enter amount" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select class="form-control" id="withdrawMethod" required>
+                            <option value="">Select method</option>
+                            <option value="baridi">📱 Baridi Mob</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Details</label>
+                        <input type="text" class="form-control" id="withdrawDetails" placeholder="Enter your account number/IBAN" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-success" style="width: 100%; padding: 1rem;">
+                        <i class="fas fa-check-circle"></i> Request Withdrawal
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== REQUEST DETAILS MODAL ==================== -->
+    <div class="modal" id="requestDetailsModal">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div style="position: sticky; top: 0; background: transparent; padding: 0 0 20px 0; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0;">📋 Request Details</h3>
+                <button class="btn btn-outline btn-sm" onclick="closeRequestDetailsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="requestDetailsContent" style="padding: 20px 0;">
+                <!-- Will be populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+<div class="bottom-nav">
+    <a href="#" class="bottom-nav-item active" onclick="showSection('dashboard'); return false;">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+    <a href="#" class="bottom-nav-item" onclick="showSection('portfolio'); return false;">
+        <i class="fas fa-images"></i>
+        <span>Portfolio</span>
+    </a>
+    <a href="#" class="bottom-nav-item" onclick="showSection('requests'); return false;">
+        <i class="fas fa-inbox"></i>
+        <span>Requests</span>
+    </a>
+    <a href="#" class="bottom-nav-item" onclick="showSection('chat'); return false;">
+        <i class="fas fa-comments"></i>
+        <span>Chat</span>
+        <span class="badge" style="position: absolute; top: 5px; right: 15px;" id="bottomChatBadge">2</span>
+    </a>
+    <a href="#" class="bottom-nav-item" onclick="showSection('earnings'); return false;">
+        <i class="fas fa-coins"></i>
+        <span>Earnings</span>
+    </a>
+    <a href="#" class="bottom-nav-item" onclick="showSection('settings'); return false;">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+    </a>
+</div>
+<!-- JavaScript Files -->
+<script src="js/data.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/requests.js"></script>
+<script src="js/events.js"></script>
+<script src="js/earnings.js"></script>
+<script src="js/ratings.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

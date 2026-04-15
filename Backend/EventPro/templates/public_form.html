@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #034091 0%, #09997a 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            border-radius: 32px;
+            padding: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+        h1 { color: #034091; margin-bottom: 0.5rem; }
+        .event-info {
+            background: #f0f4ff;
+            padding: 1rem;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #1e293b; }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #034091;
+            box-shadow: 0 0 0 3px rgba(3,64,145,0.1);
+        }
+        .btn {
+            background: linear-gradient(135deg, #034091, #09997a);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(3,64,145,0.3); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .error { color: #ef4444; font-size: 0.8rem; margin-top: 0.3rem; display: none; }
+        .success { background: #10b981; color: white; padding: 1rem; border-radius: 12px; margin-top: 1rem; display: none; }
+        .loading { text-align: center; padding: 2rem; }
+        .spinner { width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top-color: #034091; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .error-page { text-align: center; padding: 2rem; }
+        .error-page h2 { color: #ef4444; margin-bottom: 1rem; }
+        .radio-group, .checkbox-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .radio-group label, .checkbox-group label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: normal; cursor: pointer; }
+        input[type="radio"], input[type="checkbox"] { width: auto; margin: 0; }
+        .required-star { color: #ef4444; margin-left: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Loading form...</p>
+        </div>
+        <div id="formContent" style="display: none;"></div>
+        <div id="errorContent" style="display: none;" class="error-page"></div>
+    </div>
+
+    <script>
+        // استخراج token من URL
+        function getTokenFromUrl() {
+            const path = window.location.pathname;
+            const match = path.match(/\/register-form\/([^\/]+)/);
+            return match ? match[1] : null;
+        }
+
+        const token = getTokenFromUrl();
+        
+        console.log('Token extracted:', token);
+        
+        async function loadForm() {
+            const loadingDiv = document.getElementById('loading');
+            const formContent = document.getElementById('formContent');
+            const errorContent = document.getElementById('errorContent');
+            
+            if (!token) {
+                loadingDiv.style.display = 'none';
+                errorContent.style.display = 'block';
+                errorContent.innerHTML = `
+                    <h2>❌ Invalid Link</h2>
+                    <p>No token found in the URL. This registration link appears to be invalid.</p>
+                `;
+                return;
+            }
+            
+            loadingDiv.style.display = 'block';
+            
+            try {
+                const apiUrl = `/api/register-form/${token}/`;
+                console.log('Fetching from:', apiUrl);
+                
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+                
+                console.log('Response:', data);
+                
+                if (response.ok) {
+                    displayForm(data);
+                    loadingDiv.style.display = 'none';
+                    formContent.style.display = 'block';
+                } else {
+                    throw new Error(data.error || 'Failed to load form');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                loadingDiv.style.display = 'none';
+                errorContent.style.display = 'block';
+                errorContent.innerHTML = `
+                    <h2>❌ Error</h2>
+                    <p>${error.message}</p>
+                    <p style="margin-top: 1rem;">This registration link may be expired or invalid.</p>
+                    <button class="btn" style="margin-top: 1rem;" onclick="window.location.href='/'">Go to Home</button>
+                `;
+            }
+        }
+        
+        function displayForm(data) {
+            const form = data.form;
+            const event = data.event;
+            const token = data.token;
+            
+            const container = document.getElementById('formContent');
+            
+            // عرض الفورم مع جميع الحقول
+            let fieldsHtml = '';
+            
+            // إضافة الحقول الديناميكية من الباك اند
+            if (form.fields && form.fields.length > 0) {
+                fieldsHtml = form.fields.map(field => generateFieldHtml(field)).join('');
+            } else {
+                fieldsHtml = '<p style="color: #999; text-align: center;">No additional fields</p>';
+            }
+            
+            container.innerHTML = `
+                <h1>${escapeHtml(form.title)}</h1>
+                <div class="event-info">
+                    <strong>Event:</strong> ${escapeHtml(event.title)}<br>
+                    <strong>Date:</strong> ${new Date(event.date).toLocaleString()}<br>
+                    <strong>Location:</strong> ${escapeHtml(event.location)}
+                </div>
+                ${form.description ? `<p style="margin-bottom: 1rem; color: #666;">${escapeHtml(form.description)}</p>` : ''}
+                
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label>Full Name <span class="required-star">*</span></label>
+                        <input type="text" id="respondent_name" required>
+                        <div class="error" id="error_name"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address <span class="required-star">*</span></label>
+                        <input type="email" id="respondent_email" required>
+                        <div class="error" id="error_email"></div>
+                    </div>
+                    
+                    <div id="formFields">
+                        ${fieldsHtml}
+                    </div>
+                    
+                    <button type="submit" class="btn" id="submitBtn">Register Now</button>
+                </form>
+                <div id="successMessage" class="success">
+                    ✅ Registration successful! You will receive a confirmation email.
+                </div>
+            `;
+            
+            // ربط حدث submit
+            document.getElementById('registrationForm').addEventListener('submit', (e) => submitForm(e, token));
+        }
+        
+        function generateFieldHtml(field) {
+            const fieldId = `field_${field.id}`;
+            const required = field.required ? 'required' : '';
+            const requiredStar = field.required ? '<span class="required-star">*</span>' : '';
+            
+            let inputHtml = '';
+            
+            switch(field.type) {
+                case 'textarea':
+                    inputHtml = `<textarea id="${fieldId}" name="${fieldId}" rows="3" ${required}></textarea>`;
+                    break;
+                    
+                case 'select':
+                    let optionsHtml = '<option value="">Select an option</option>';
+                    if (field.options && field.options.length > 0) {
+                        field.options.forEach(opt => {
+                            optionsHtml += `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`;
+                        });
+                    }
+                    inputHtml = `<select id="${fieldId}" name="${fieldId}" ${required}>${optionsHtml}</select>`;
+                    break;
+                    
+                case 'radio':
+                    let radiosHtml = '<div class="radio-group">';
+                    if (field.options && field.options.length > 0) {
+                        field.options.forEach((opt, idx) => {
+                            radiosHtml += `
+                                <label>
+                                    <input type="radio" name="${fieldId}" value="${escapeHtml(opt)}" ${required}>
+                                    ${escapeHtml(opt)}
+                                </label>
+                            `;
+                        });
+                    }
+                    radiosHtml += '</div>';
+                    inputHtml = radiosHtml;
+                    break;
+                    
+                case 'checkbox':
+                    let checkboxesHtml = '<div class="checkbox-group">';
+                    if (field.options && field.options.length > 0) {
+                        field.options.forEach((opt, idx) => {
+                            checkboxesHtml += `
+                                <label>
+                                    <input type="checkbox" name="${fieldId}" value="${escapeHtml(opt)}">
+                                    ${escapeHtml(opt)}
+                                </label>
+                            `;
+                        });
+                    } else {
+                        checkboxesHtml += `
+                            <label>
+                                <input type="checkbox" name="${fieldId}" value="Yes">
+                                Yes
+                            </label>
+                        `;
+                    }
+                    checkboxesHtml += '</div>';
+                    inputHtml = checkboxesHtml;
+                    break;
+                    
+                case 'email':
+                    inputHtml = `<input type="email" id="${fieldId}" name="${fieldId}" ${required}>`;
+                    break;
+                    
+                case 'number':
+                    inputHtml = `<input type="number" id="${fieldId}" name="${fieldId}" ${required}>`;
+                    break;
+                    
+                case 'tel':
+                    inputHtml = `<input type="tel" id="${fieldId}" name="${fieldId}" ${required}>`;
+                    break;
+                    
+                case 'date':
+                    inputHtml = `<input type="date" id="${fieldId}" name="${fieldId}" ${required}>`;
+                    break;
+                    
+                default: // text
+                    inputHtml = `<input type="text" id="${fieldId}" name="${fieldId}" ${required}>`;
+                    break;
+            }
+            
+            return `
+                <div class="form-group" data-field-id="${field.id}" data-field-type="${field.type}">
+                    <label>${escapeHtml(field.label)} ${requiredStar}</label>
+                    ${inputHtml}
+                    <div class="error" id="error_${field.id}"></div>
+                </div>
+            `;
+        }
+        
+        async function submitForm(event, token) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const successMsg = document.getElementById('successMessage');
+            
+            // Clear errors
+            document.querySelectorAll('.error').forEach(el => el.style.display = 'none');
+            
+            const name = document.getElementById('respondent_name').value.trim();
+            const email = document.getElementById('respondent_email').value.trim();
+            
+            if (!name) {
+                document.getElementById('error_name').textContent = 'Name is required';
+                document.getElementById('error_name').style.display = 'block';
+                return;
+            }
+            
+            if (!email || !email.includes('@')) {
+                document.getElementById('error_email').textContent = 'Valid email is required';
+                document.getElementById('error_email').style.display = 'block';
+                return;
+            }
+            
+            // Collect field data from all form groups
+            const formData = {};
+            const formGroups = document.querySelectorAll('#formFields .form-group');
+            
+            for (const group of formGroups) {
+                const fieldId = group.dataset.fieldId;
+                const fieldType = group.dataset.fieldType;
+                
+                if (!fieldId) continue;
+                
+                let value = '';
+                
+                // تحديد نوع الحقل وجمع القيمة بشكل صحيح
+                if (fieldType === 'radio') {
+                    const checked = group.querySelector('input[type="radio"]:checked');
+                    value = checked ? checked.value : '';
+                } 
+                else if (fieldType === 'checkbox') {
+                    const checked = Array.from(group.querySelectorAll('input[type="checkbox"]:checked'))
+                        .map(cb => cb.value);
+                    value = checked.join(', ');
+                }
+                else {
+                    const input = group.querySelector('input, select, textarea');
+                    if (input) {
+                        value = input.value;
+                    }
+                }
+                
+                formData[fieldId] = value;
+                
+                // التحقق من الحقول المطلوبة
+                const isRequired = group.querySelector('input[required], select[required], textarea[required]');
+                if (isRequired && !value) {
+                    const label = group.querySelector('label')?.textContent || 'Field';
+                    const errorDiv = document.getElementById(`error_${fieldId}`);
+                    if (errorDiv) {
+                        errorDiv.textContent = `${label} is required`;
+                        errorDiv.style.display = 'block';
+                    }
+                    return;
+                }
+            }
+            
+            console.log('Submitting data:', { name, email, formData });
+            
+            // Show loading
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            
+            try {
+                const apiUrl = `/api/register-form/${token}/`;
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        respondent_name: name,
+                        respondent_email: email,
+                        data: formData
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    successMsg.style.display = 'block';
+                    document.getElementById('registrationForm').style.display = 'none';
+                    // Auto redirect after 3 seconds
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 3000);
+                } else {
+                    throw new Error(result.error || 'Submission failed');
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('Error: ' + error.message);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Register Now';
+            }
+        }
+        
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // بدء تحميل الفورم
+        loadForm();
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to Event Pro</title>
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f8fafc;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #034091 0%, #09997a 100%);
+            padding: 30px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        .content {
+            padding: 30px;
+        }
+        h2 {
+            color: #034091;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .welcome-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .features {
+            margin: 25px 0;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #034091 0%, #09997a 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        .feature-text h4 {
+            color: #1e293b;
+            margin-bottom: 4px;
+            font-size: 16px;
+        }
+        .feature-text p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #034091 0%, #09997a 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .btn-block {
+            display: block;
+            text-align: center;
+        }
+        .footer {
+            background: #f8fafc;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .social-links {
+            margin: 15px 0;
+        }
+        .social-links a {
+            color: #034091;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 18px;
+        }
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+        .tip {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #475569;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                📅 Event Pro
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="welcome-box">
+                <h2 style="margin: 0; color: #034091;">🎉 Welcome to Event Pro!</h2>
+            </div>
+            
+            <p>Hello <strong>{{ first_name }} {{ last_name }}</strong>,</p>
+            
+            <p>We're thrilled to have you on board! Your account has been successfully created and verified.</p>
+            
+            <p>Event Pro is your all-in-one platform for discovering, organizing, and managing amazing events. Whether you're looking to attend events or offer your services, we've got you covered.</p>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i>🎯</i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Discover Events</h4>
+                        <p>Find the perfect events that match your interests</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i>👥</i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Connect with Professionals</h4>
+                        <p>Access a network of trusted service providers</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i>📊</i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Manage Your Events</h4>
+                        <p>Organize, track, and manage all your events in one place</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i>💳</i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Secure Payments</h4>
+                        <p>Safe and transparent payment system</p>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#" class="btn btn-block">Go to Dashboard →</a>
+            
+            <div class="tip">
+                <strong>💡 Quick Tip:</strong> Complete your profile to get personalized recommendations and connect with the right people.
+            </div>
+            
+            <hr>
+            
+            <div style="text-align: center;">
+                <p style="font-size: 13px; color: #64748b;">
+                    Need help? Check our <a href="#" style="color: #034091;">Help Center</a> or contact our support team.
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">🐦</a>
+                <a href="#">📸</a>
+                <a href="#">💼</a>
+            </div>
+            <p>© 2025 Event Pro - Making events memorable, together.</p>
+            <p style="font-size: 11px;">
+                You're receiving this email because you created an account with Event Pro.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

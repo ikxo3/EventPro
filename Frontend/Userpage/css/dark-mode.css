@@ -1,0 +1,135 @@
+/* Dark Mode Styles
+body.dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+body.dark-mode .sidebar {
+    background: rgba(26, 26, 46, 0.95);
+}
+
+body.dark-mode .stat-card,
+body.dark-mode .event-card,
+body.dark-mode .quick-action-card,
+body.dark-mode .form-container,
+body.dark-mode .table-container,
+body.dark-mode .organiser-card,
+body.dark-mode .chat-room-card,
+body.dark-mode .modal-content,
+body.dark-mode .certificate-designer,
+body.dark-mode .certificate-canvas,
+body.dark-mode .certificate-controls,
+body.dark-mode .chat-window,
+body.dark-mode .chat-input,
+body.dark-mode .settings-section {
+    background: #1f1f3a;
+    color: white;
+}
+
+body.dark-mode .stat-info h3,
+body.dark-mode .event-body h3,
+body.dark-mode .form-group label,
+body.dark-mode th,
+body.dark-mode .certificate-controls h3,
+body.dark-mode .settings-item {
+    color: white;
+}
+
+body.dark-mode .stat-info p,
+body.dark-mode .event-meta,
+body.dark-mode .event-stats span,
+body.dark-mode td,
+body.dark-mode .chat-room-info p,
+body.dark-mode .price-item small {
+    color: #b0b0b0;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .language-selector {
+    background: #2a2a4a;
+    border-color: #3a3a5a;
+    color: white;
+}
+
+body.dark-mode th {
+    background: #2a2a4a;
+}
+
+body.dark-mode tr:hover {
+    background: #2a2a4a;
+}
+
+body.dark-mode .message-content {
+    background: #2a2a4a;
+    color: white;
+}
+
+body.dark-mode .message.sent .message-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.dark-mode .draggable-text {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+body.dark-mode .modal-content {
+    background: #1f1f3a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .modal-content h3,
+body.dark-mode .modal-content h4,
+body.dark-mode .modal-content label {
+    color: white;
+}
+.form-control {
+    background: #d7d7fb55;
+    border-color: #3a3a5a;
+    color: rgb(0, 0, 0);
+}
+body.dark-mode .modal-content .form-control {
+    background: #2a2a4a;
+    border-color: #3a3a5a;
+    color: rgb(0, 0, 0);
+}
+
+body.dark-mode .modal-content .form-control:focus {
+    background: #2f2f5a;
+    border-color: var(--primary);
+}
+
+body.dark-mode .modal-content .btn-outline {
+    border-color: var(--primary);
+    color: white;
+}
+
+body.dark-mode .modal-content .btn-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+body.dark-mode .modal-content p,
+body.dark-mode .modal-content span,
+body.dark-mode .modal-content div:not(.btn) {
+    color: rgba(255, 255, 255, 0.9);
+}
+.form-field {
+    background: #2a2a4a;
+    border-color: #3a3a5a;
+    color: #000;
+}
+
+body.dark-mode #formFields .form-field {
+    background: #2a2a4a;
+    border-color: #3a3a5a;
+}
+
+body.dark-mode #formFields .form-field label {
+    color: rgb(36, 98, 155);
+}
+
+body.dark-mode #formFields .form-field input,
+body.dark-mode #formFields .form-field select,
+body.dark-mode #formFields .form-field textarea {
+    background: #1f1f3a;
+    border-color: #3a3a5a;
+    color: rgb(255, 255, 255);
+} */

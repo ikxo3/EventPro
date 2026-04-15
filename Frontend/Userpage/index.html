@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Pro | Modern Event Management Platform</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <!-- html2canvas for certificate generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="icon" type="image/png" href="../Landing page/images/logo/logo.png">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/enhanced-form.css">
+</head>
+<body>
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="../background/backgrouzsnd.webm" type="video/mp4">
+    </video>
+
+    <div class="dashboard">
+        <!-- ==================== TOP NAV BAR (CONTROLS ONLY) ==================== -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <!-- Logo -->
+                <div class="logo" onclick="showSection('dashboard')">
+                    <img style="width: 70px; border-radius: 20px;" src="../Landing page/images/logo/logo.png" alt="">
+                    <span data-i18n="app_name">Event Pro</span>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <!-- Search Bar -->
+                <div class="search-bar">
+                    <input type="text" id="searchInput" data-i18n-placeholder="search" placeholder="Search...">
+                    <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+                </div>
+
+                <!-- Notifications -->
+                <div class="notification-container">
+                    <div class="notification-badge" onclick="toggleNotificationsDropdown()">
+                        <i class="far fa-bell"></i>
+                        <span class="badge" id="notificationCount">3</span>
+                    </div>
+                    
+                    <!-- Notifications Dropdown -->
+                    <div class="notifications-dropdown" id="notificationsDropdown">
+                        <div class="dropdown-header">
+                            <h4 data-i18n="notifications">Notifications</h4>
+                            <button class="btn btn-sm btn-outline" onclick="markAllNotificationsRead()" data-i18n="mark_all_read">Mark all as read</button>
+                        </div>
+                        <div class="dropdown-content" id="notificationsList"></div>
+                        <div class="dropdown-footer">
+                            <button class="btn btn-primary btn-sm" onclick="showNotifications()" data-i18n="view_all">View All</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Language Selector -->
+                <div class="language-selector-modern">
+                    <div class="language-selector" onclick="toggleLanguageDropdown()">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">EN</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+                    </div>
+                    <div class="language-dropdown" id="languageDropdown">
+                        <div class="language-option" onclick="setLanguage('en')">
+                            <span class="lang-name" data-i18n="english">English</span>
+                            <span class="check-icon" id="langCheckEn">✓</span>
+                        </div>
+                        <div class="language-option" onclick="setLanguage('fr')">
+                            <span class="lang-name" data-i18n="french">Français</span>
+                            <span class="check-icon" id="langCheckFr"></span>
+                        </div>
+                        <div class="language-option" onclick="setLanguage('ar')">
+                            <span class="lang-name" data-i18n="arabic">العربية</span>
+                            <span class="check-icon" id="langCheckAr"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Profile / Logout -->
+                <div class="user-profile-mini" onclick="logout()" title="Logout">
+                    <div class="user-avatar-mini">JD</div>
+                    <div class="user-info-mini">
+                        <span class="user-name">John Doe</span>
+                        <span class="user-role"><i class="fas fa-sign-out-alt"></i> <span data-i18n="logout">Logout</span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <main class="main-content">
+            <!-- ==================== MODERN HEADER (NAVIGATION TABS) ==================== -->
+            <header class="modern-header">
+                <div class="header-tabs">
+                    <button class="header-tab active" onclick="showSection('dashboard')">
+                        <i class="fas fa-home"></i>
+                        <span data-i18n="dashboard">Dashboard</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('newEvent')">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span data-i18n="new_event">New Event</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('myEvents')">
+                        <i class="fas fa-calendar-check"></i>
+                        <span data-i18n="my_events">My Events</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('organisers')">
+                        <i class="fas fa-users"></i>
+                        <span data-i18n="organisers">Organisers</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('forms')">
+                        <i class="fas fa-file-alt"></i>
+                        <span data-i18n="forms">Forms</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('payments')">
+                        <i class="fas fa-credit-card"></i>
+                        <span data-i18n="payments">Payments</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('certificates')">
+                        <i class="fas fa-certificate"></i>
+                        <span data-i18n="certificates">Certificates</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('chat')">
+                        <i class="fas fa-comments"></i>
+                        <span data-i18n="chat">Chat</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('history')">
+                        <i class="fas fa-history"></i>
+                        <span data-i18n="history">History</span>
+                    </button>
+                    <button class="header-tab" onclick="showSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span data-i18n="settings">Settings</span>
+                    </button>
+                </div>
+
+                <!-- Wallet Badge -->
+                <div class="wallet-badge" onclick="showSection('payments')">
+                    <i class="fas fa-coins"></i>
+                    <span id="walletBalance">1,250</span>
+                    <span data-i18n="coins">Coins</span>
+                </div>
+            </header>
+
+            <!-- ==================== SECTIONS ==================== -->
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section active">
+                <div class="section-title">
+                    <h2 data-i18n="dashboard_overview">Dashboard Overview</h2>
+                    <span class="view-all" onclick="showSection('myEvents')" data-i18n="view_all_events">View All Events →</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="showSection('myEvents')">
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p data-i18n="total_events">Total Events</p>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card" onclick="showSection('myEvents')">
+                        <div class="stat-info">
+                            <h3>5</h3>
+                            <p data-i18n="active_events">Active Events</p>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card" onclick="showSection('organisers')">
+                        <div class="stat-info">
+                            <h3>8</h3>
+                            <p data-i18n="available_organisers">Available Organisers</p>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card" onclick="showSection('payments')">
+                        <div class="stat-info">
+                            <h3>1,250</h3>
+                            <p data-i18n="coins_balance">Coins Balance</p>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top: 2rem;">
+                    <h2 data-i18n="recent_events">Recent Events</h2>
+                </div>
+
+                <div class="events-grid" id="recentEvents"></div>
+
+                <div class="quick-actions">
+                    <div class="quick-action-card" onclick="showSection('newEvent')">
+                        <i class="fas fa-plus-circle"></i>
+                        <span data-i18n="new_event_btn">New Event</span>
+                    </div>
+                    <div class="quick-action-card" onclick="showSection('forms')">
+                        <i class="fas fa-file-alt"></i>
+                        <span data-i18n="create_form">Create Form</span>
+                    </div>
+                    <div class="quick-action-card" onclick="addFunds()">
+                        <i class="fas fa-coins"></i>
+                        <span data-i18n="buy_coins">Buy Coins</span>
+                    </div>
+                    <div class="quick-action-card" onclick="showSection('certificates')">
+                        <i class="fas fa-certificate"></i>
+                        <span data-i18n="certificate_btn">Certificate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Event Section -->
+            <div id="newEvent" class="section">
+                <div class="section-title">
+                    <h2 data-i18n="create_new_event">Create New Event</h2>
+                </div>
+                <div class="form-container">
+                    <form id="eventForm" onsubmit="createNewEvent(event)">
+                        <div class="form-group">
+                            <label data-i18n="event_title">Event Title</label>
+                            <input type="text" class="form-control" id="eventTitle" data-i18n-placeholder="enter_event_title" placeholder="Enter event title" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="event_type">Event Type</label>
+                            <div id="eventTypeContainer"></div>
+                            <input type="hidden" id="eventType" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="date_time">Date & Time</label>
+                            <input type="datetime-local" class="form-control" id="eventDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="location">Location</label>
+                            <input type="text" class="form-control" id="eventLocation" data-i18n-placeholder="enter_location" placeholder="Enter event location" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="description">Description</label>
+                            <textarea class="form-control" id="eventDescription" rows="4" data-i18n-placeholder="describe_event" placeholder="Describe your event" required></textarea>
+                        </div>
+
+                        <div class="glass-card" style="margin: 2rem 0; padding: 1.5rem;">
+                            <h3 style="margin-bottom: 1rem; color: white;"><i class="fas fa-users"></i> <span data-i18n="organisers_required">Organiser Requirements</span></h3>
+                            <p style="color: rgba(255,255,255,0.8); margin-bottom: 1rem;" data-i18n="specify_organisers">Specify what organisers you need and for how many hours:</p>
+                            
+                            <div id="organiserRequirements"></div>
+                            
+                            <button type="button" class="btn btn-outline" onclick="addOrganiserRequirement()" style="margin-bottom: 1rem;">
+                                <i class="fas fa-plus"></i> <span data-i18n="add_requirement">Add Organiser Requirement</span>
+                            </button>
+                            
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <label style="display: flex; align-items: center; gap: 10px; color: white;">
+                                    <input type="checkbox" id="autoAssignOrganisers" onchange="toggleAutoAssign()" checked>
+                                    <span data-i18n="auto_assign">Automatically assign best matching organisers</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="manualSelection" style="display: none;">
+                            <h4 style="margin: 1rem 0; color: white;" data-i18n="manual_select">Select Organisers Manually</h4>
+                            <div class="organisers-grid" id="availableOrganisers"></div>
+                        </div>
+
+                        <div id="autoSelection" style="display: block;">
+                            <h4 style="margin: 1rem 0; color: white;" data-i18n="suggested_organisers">Suggested Organisers (Auto-assigned)</h4>
+                            <div class="organisers-grid" id="suggestedOrganisers"></div>
+                            
+                            <div id="disputeSection" style="margin-top: 1rem; display: none;">
+                                <button type="button" class="btn btn-warning" onclick="disputeAssignment()">
+                                    <i class="fas fa-exclamation-triangle"></i> <span data-i18n="dispute_assignment">Dispute Assignment & Choose Manually</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card" style="margin: 2rem 0; padding: 1.5rem; border: 2px solid var(--primary);">
+                            <h4 style="margin-bottom: 1rem; color: white;"><span data-i18n="cost_breakdown">💰 Cost Breakdown</span></h4>
+                            <div style="display: flex; justify-content: space-between; margin: 1rem 0; color: white;">
+                                <span data-i18n="organisers_total">Organisers Total:</span>
+                                <span id="organisersTotal" style="font-weight: 600;">0 Coins</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 1rem 0; color: white;">
+                                <span data-i18n="platform_fee">Platform Fee (3%):</span>
+                                <span id="platformFee" style="font-weight: 600;">0 Coins</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; border-top: 2px solid var(--primary); padding-top: 1rem; color: white;">
+                                <span data-i18n="total">Total:</span>
+                                <span id="totalCost" style="color: #10b981;">0 Coins</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                            <i class="fas fa-calendar-plus"></i> <span data-i18n="create_event">Create Event</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Events Section -->
+            <div id="myEvents" class="section">
+                <div class="section-title">
+                    <h2 data-i18n="my_events">My Events</h2>
+                    <div>
+                        <select class="form-control" style="width: auto; display: inline-block;" onchange="filterEvents(this.value)">
+                            <option value="all" data-i18n="all_events">All Events</option>
+                            <option value="active" data-i18n="active">Active</option>
+                            <option value="upcoming" data-i18n="upcoming">Upcoming</option>
+                            <option value="completed" data-i18n="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="events-grid" id="allEvents"></div>
+            </div>
+
+            <!-- Organisers Section -->
+            <div id="organisers" class="section">
+                <div class="section-title">
+                    <h2 data-i18n="available_organisers_title">Available Organisers</h2>
+                </div>
+                <div class="organisers-grid" id="organisersList"></div>
+            </div>
+
+            <!-- Forms Section -->
+            <div id="forms" class="section">
+                <div class="section-title">
+                    <h2 data-i18n="registration_forms">Registration Forms</h2>
+                    <button class="btn btn-primary" onclick="showCreateForm()">
+                        <i class="fas fa-plus"></i> <span data-i18n="new_form">New Form</span>
+                    </button>
+                </div>
+                <div class="forms-list" id="formsList"></div>
+            </div>
+
+            <!-- Payments Section -->
+            <div id="payments" class="section">
+                <div class="section-title">
+                    <h2 data-i18n="payments_coins">💰 Payments & Coins</h2>
+                </div>
+
+                <div class="wallet-overview">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; position: relative; z-index: 1;">
+                        <div>
+                            <h3 style="color: white; margin-bottom: 10px;" data-i18n="your_wallet">Your Wallet</h3>
+                            <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                                <div style="background: rgba(255,255,255,0.2); padding: 15px 25px; border-radius: 15px;">
+                                    <small data-i18n="current_balance">Current Balance</small>
+                                    <h2 style="color: white; font-size: 2rem;" id="walletDisplay">1,250</h2>
+                                </div>
+                                <div style="background: rgba(255,255,255,0.2); padding: 15px 25px; border-radius: 15px;">
+                                    <small data-i18n="total_purchased">Total Purchased</small>
+                                    <h2 style="color: white; font-size: 2rem;" id="totalPurchased">0</h2>
+                                </div>
+                                <div style="background: rgba(255,255,255,0.2); padding: 15px 25px; border-radius: 15px;">
+                                    <small data-i18n="total_spent">Total Spent</small>
+                                    <h2 style="color: white; font-size: 2rem;" id="totalSpent">0</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="background: white; color: var(--primary); padding: 15px 30px; font-size: 1.1rem;" onclick="showAddFundsModal()">
+                            <i class="fas fa-plus-circle"></i> <span data-i18n="add_funds">Add Funds</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="margin-bottom: 30px;">
+                    <div class="stat-card" onclick="filterTransactions('all')">
+                        <div class="stat-info">
+                            <h3 id="totalTransactionsCount">0</h3>
+                            <p data-i18n="total_transactions">Total Transactions</p>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card" onclick="filterTransactions('purchase')">
+                        <div class="stat-info">
+                            <h3 id="purchasesCount">0</h3>
+                            <p data-i18n="purchases">Purchases</p>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card" onclick="filterTransactions('event_payment')">
+                        <div class="stat-info">
+                            <h3 id="eventPaymentsCount">0</h3>
+                            <p data-i18n="event_payments">Event Payments</p>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top: 30px;">
+                    <h3 data-i18n="transaction_history">📋 Transaction History</h3>
+                    <div>
+                        <select class="form-control" style="width: auto; display: inline-block;" onchange="filterTransactions(this.value)" id="transactionFilter">
+                            <option value="all" data-i18n="all_transactions">All Transactions</option>
+                            <option value="purchase" data-i18n="purchases">Purchases</option>
+                            <option value="event_payment" data-i18n="event_payments">Event Payments</option>
+                            <option value="refund" data-i18n="refund">Refunds</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="transaction-list" id="transactionHistory"></div>
+            </div>
+
+            <!-- Add Funds Modal -->
+            <div class="modal" id="addFundsModal">
+                <div class="modal-content" onclick="event.stopPropagation()">
+                    <div style="position: sticky; top: 0; background: transparent; padding: 0 0 20px 0; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="margin: 0;" data-i18n="buy_coins">🪙 Buy Coins</h3>
+                        <button class="btn btn-outline btn-sm" onclick="closeAddFundsModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div style="padding: 20px 0;">
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="margin-bottom: 15px; color: white;" data-i18n="select_package">1. Select Package</h4>
+                            <div class="packages-grid" id="paymentPackages"></div>
+                            <div id="bonusInfo" style="margin-top: 15px;"></div>
+                        </div>
+                        
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="margin-bottom: 15px; color: white;" data-i18n="upload_receipt">2. Upload Payment Receipt</h4>
+                            <form id="paymentForm" onsubmit="event.preventDefault(); submitPayment();">
+                                <div class="form-group">
+                                    <label data-i18n="full_name">Full Name</label>
+                                    <input type="text" class="form-control" id="paymentFullName" data-i18n-placeholder="enter_full_name" placeholder="Enter your full name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label data-i18n="selected_package">Selected Package</label>
+                                    <input type="text" class="form-control" id="selectedPackage" readonly placeholder="Select a package first">
+                                </div>
+                                
+                                <div style="display: none;">
+                                    <input type="number" id="paymentCoins" value="200">
+                                    <input type="number" id="paymentAmount" value="2000">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label data-i18n="date">Date</label>
+                                    <input type="date" class="form-control" id="paymentDate" readonly>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label data-i18n="upload_receipt">Upload Payment Receipt</label>
+                                    <input type="file" class="form-control" id="paymentReceipt" accept="image/*,.pdf" required>
+                                    <small style="color: rgba(255,255,255,0.6);" data-i18n="upload_receipt_note">Upload screenshot or receipt of your payment (Max 5MB)</small>
+                                </div>
+                                
+                                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                        <i class="fas fa-credit-card"></i> <span data-i18n="submit_payment">Submit Payment</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates Section -->
+            <div id="certificates" class="section"></div>
+
+            <!-- Chat Rooms Section -->
+            <div id="chat" class="section">
+                <div class="section-title">
+                    <h2 data-i18n="chat_rooms">Chat Rooms</h2>
+                </div>
+                <div class="chat-rooms-grid" id="chatRoomsList"></div>
+
+                <div id="activeChat" style="display: none; margin-top: 2rem;">
+                    <div class="section-title">
+                        <h2 id="currentChatTitle">Chat Room</h2>
+                        <button class="btn btn-outline" onclick="closeChat()" data-i18n="back_to_rooms">Back to Rooms</button>
+                    </div>
+                    <div class="chat-window">
+                        <div class="chat-messages" id="chatMessages"></div>
+                        <div class="chat-input">
+                            <input type="text" id="chatMessageInput" data-i18n-placeholder="type_message" placeholder="Type your message..." onkeypress="handleChatKeyPress(event)">
+                            <button class="btn btn-primary" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div id="history" class="section">
+                <div class="section-title">
+                    <h2 data-i18n="activity_history">Activity History</h2>
+                    <button class="btn btn-outline btn-sm" onclick="resetHistoryFilters()">
+                        <i class="fas fa-sync-alt"></i> <span data-i18n="reset_filters">Reset Filters</span>
+                    </button>
+                </div>
+                
+                <div class="history-modern-container">
+                    <div id="historyStats"></div>
+                    
+                    <div class="history-search-bar">
+                        <div class="history-search-wrapper">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="historySearchInput" class="history-search-input" data-i18n-placeholder="search_placeholder" placeholder="Search by action or details..." onkeyup="searchHistory()">
+                        </div>
+                        <div class="history-filter-chips">
+                            <button class="history-filter-chip active" data-filter="all" onclick="filterHistory('all')" data-i18n="all">All</button>
+                            <button class="history-filter-chip" data-filter="event" onclick="filterHistory('event')" data-i18n="event_filter">Events</button>
+                            <button class="history-filter-chip" data-filter="payment" onclick="filterHistory('payment')" data-i18n="payment_filter">Payments</button>
+                            <button class="history-filter-chip" data-filter="form" onclick="filterHistory('form')" data-i18n="form_filter">Forms</button>
+                            <button class="history-filter-chip" data-filter="certificate" onclick="filterHistory('certificate')" data-i18n="certificate_filter">Certificates</button>
+                            <button class="history-filter-chip" data-filter="success" onclick="filterHistory('success')" data-i18n="success_filter">Success</button>
+                            <button class="history-filter-chip" data-filter="pending" onclick="filterHistory('pending')" data-i18n="pending_filter">Pending</button>
+                        </div>
+                    </div>
+                    
+                    <div id="historyBody" class="history-timeline-container"></div>
+                </div>
+            </div>
+
+            <!-- ==================== SETTINGS SECTION ==================== -->
+            <div id="settings" class="section">
+                <div class="section-title">
+                    <h2 data-i18n="settings">⚙️ Settings</h2>
+                </div>
+                
+                <div class="settings-container">
+                    <div class="settings-tabs">
+                        <button class="settings-tab active" onclick="showSettingsTab('profile')">
+                            <i class="fas fa-user"></i> <span data-i18n="profile">Profile</span>
+                        </button>
+                        <button class="settings-tab" onclick="showSettingsTab('notifications')">
+                            <i class="fas fa-bell"></i> <span data-i18n="notifications">Notifications</span>
+                        </button>
+                        <button class="settings-tab" onclick="showSettingsTab('security')">
+                            <i class="fas fa-shield-alt"></i> <span data-i18n="security">Security</span>
+                        </button>
+                    </div>
+
+                    <!-- Profile Panel -->
+                    <div class="settings-panel active" id="profile-panel">
+                        <div class="settings-section">
+                            <h3><i class="fas fa-user-circle"></i> <span data-i18n="profile_information">Profile Information</span></h3>
+                            
+                            <div class="avatar-upload">
+                                <div class="avatar-preview" id="avatarPreview">AK</div>
+                                <div class="avatar-actions">
+                                    <button class="btn btn-outline btn-sm" onclick="document.getElementById('avatarUpload').click()">
+                                        <i class="fas fa-upload"></i> <span data-i18n="upload_avatar">Upload</span>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" onclick="removeAvatar()">
+                                        <i class="fas fa-trash"></i> <span data-i18n="remove_avatar">Remove</span>
+                                    </button>
+                                </div>
+                                <input type="file" id="avatarUpload" style="display: none;" accept="image/*">
+                            </div>
+
+                            <div class="settings-grid">
+                                <div class="settings-item">
+                                    <label data-i18n="full_name_label">Full Name</label>
+                                    <input type="text" class="form-control" id="profileFullName" value="Ahmed Kadri">
+                                </div>
+                                <div class="settings-item">
+                                    <label data-i18n="email_label">Email</label>
+                                    <input type="email" class="form-control" id="profileEmail" value="ahmed.kadri@example.com">
+                                </div>
+                                <div class="settings-item">
+                                    <label data-i18n="phone_label">Phone</label>
+                                    <input type="tel" class="form-control" id="profilePhone" value="+213 123 456 789">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="saveProfile()" style="margin-top: 1rem;">
+                                <i class="fas fa-save"></i> <span data-i18n="save_changes">Save Changes</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Panel -->
+                    <div class="settings-panel" id="notifications-panel">
+                        <div class="settings-section">
+                            <h3><i class="fas fa-bell"></i> <span data-i18n="notification_settings">Notification Settings</span></h3>
+                            <div class="settings-item toggle">
+                                <label data-i18n="email_notifications">Email Notifications</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="notifEmail" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-item toggle">
+                                <label data-i18n="push_notifications">Push Notifications</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="notifPush" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-item toggle">
+                                <label data-i18n="new_request_alerts">New Request Alerts</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="notifRequests" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-item toggle">
+                                <label data-i18n="payment_updates">Payment Updates</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="notifPayments" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <button class="btn btn-primary" onclick="saveNotifications()" style="margin-top: 1rem;">
+                                <i class="fas fa-save"></i> <span data-i18n="save_changes">Save Changes</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Panel -->
+                    <div class="settings-panel" id="security-panel">
+                        <div class="settings-section">
+                            <h3><i class="fas fa-shield-alt"></i> <span data-i18n="security">Security</span></h3>
+                            
+                            <div class="settings-item toggle">
+                                <label data-i18n="login_alerts">Login Alerts</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="securityLoginAlerts" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <h4 style="margin: 2rem 0 1rem; color: white;" data-i18n="change_password">Change Password</h4>
+                            <div class="settings-item">
+                                <label data-i18n="current_password">Current Password</label>
+                                <input type="password" class="form-control" id="currentPassword">
+                            </div>
+                            <div class="settings-item">
+                                <label data-i18n="new_password">New Password</label>
+                                <input type="password" class="form-control" id="newPassword" onkeyup="checkPasswordStrength()">
+                                <div class="password-strength">
+                                    <div class="strength-bar">
+                                        <div class="strength-bar-fill" id="strengthBar" style="width: 0%;"></div>
+                                    </div>
+                                    <span class="strength-text" id="strengthText"></span>
+                                </div>
+                            </div>
+                            <div class="settings-item">
+                                <label data-i18n="confirm_password">Confirm New Password</label>
+                                <input type="password" class="form-control" id="confirmPassword">
+                            </div>
+                            <button class="btn btn-primary" onclick="changePassword()">
+                                <i class="fas fa-key"></i> <span data-i18n="change_password">Change Password</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="qrModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <h3 data-i18n="event_qr_code">Event QR Code</h3>
+            <div id="qrcode" style="display: flex; justify-content: center; margin: 20px 0;"></div>
+            <p class="qr-info" id="qrEventName" style="text-align: center; margin-bottom: 10px; color: white;"></p>
+            
+            <details style="margin: 15px 0; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px;">
+                <summary style="cursor: pointer; color: white; font-weight: 600;">
+                    <i class="fas fa-code"></i> <span data-i18n="view_json">View JSON Data</span>
+                </summary>
+                <pre id="qrJsonPreview" style="background: rgba(0,0,0,0.3); color: #f8f8f8; padding: 10px; border-radius: 5px; font-size: 0.7rem; overflow-x: auto; margin-top: 10px; max-height: 200px;"></pre>
+            </details>
+            
+            <div class="modal-actions" style="display: flex; gap: 10px; justify-content: center;">
+                <button class="btn btn-outline" onclick="downloadEventQR()">
+                    <i class="fas fa-download"></i> <span data-i18n="download_qr">Download QR</span>
+                </button>
+                <button class="btn btn-primary" onclick="closeQRModal()">
+                    <i class="fas fa-times"></i> <span data-i18n="close">Close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="attendeesModal">
+        <div class="modal-content">
+            <h3 id="attendeesModalTitle" data-i18n="event_attendees">Event Attendees</h3>
+            <div id="attendeesList" style="max-height: 400px; overflow-y: auto;"></div>
+            <div style="text-align: center; margin-top: 1rem;">
+                <button class="btn btn-outline" onclick="closeAttendeesModal()" data-i18n="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="portfolioModal">
+        <div class="modal-content">
+            <h3 id="portfolioOrganiserName" data-i18n="organiser_portfolio">Organiser Portfolio</h3>
+            <div id="portfolioContent"></div>
+            <div style="text-align: center; margin-top: 1rem;">
+                <button class="btn btn-outline btn-sm" onclick="closePortfolioModal()" data-i18n="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="createFormModal">
+        <div class="modal-content">
+            <h3 data-i18n="create_new_form">Create New Form</h3>
+            <form id="createForm" onsubmit="saveNewForm(event)">
+                <div class="form-group">
+                    <label data-i18n="form_title">Form Title</label>
+                    <input type="text" class="form-control" id="formTitle" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="event">Event</label>
+                    <select class="form-control" id="formEvent" required>
+                        <option value="" data-i18n="select_event">Select event</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="description">Description</label>
+                    <textarea class="form-control" id="formDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="max_responses">Maximum Responses</label>
+                    <input type="number" class="form-control" id="formMaxResponses" min="1">
+                </div>
+                <h4 style="margin: 1rem 0; color: white;" data-i18n="form_fields">Form Fields</h4>
+                <div id="formFields"></div>
+                <button type="button" class="btn btn-outline" onclick="addFormField()" style="margin-bottom: 1rem;">
+                    <i class="fas fa-plus"></i> <span data-i18n="add_field">Add Field</span>
+                </button>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> <span data-i18n="create_form_btn">Create Form</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="certificateModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div id="certificateModalContent"></div>
+            <div style="text-align: center; margin-top: 1rem;">
+                <button class="btn btn-outline" onclick="document.getElementById('certificateModal').style.display='none'" data-i18n="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="eventStatusModal">
+        <div class="modal-content" style="max-width: 600px; max-height: 80vh; overflow-y: auto;">
+            <div style="position: sticky; top: 0; background: transparent; padding: 0 0 20px 0; border-bottom: 1px solid var(--glass-border); z-index: 10; display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0;" data-i18n="event_status_payment">📋 Event Status & Payment</h3>
+                <button class="btn btn-outline btn-sm" onclick="closeEventStatusModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="padding: 20px 0;" id="eventStatusContent"></div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation for Mobile -->
+    <div class="bottom-nav">
+        <a href="#" class="bottom-nav-item active" onclick="showSection('dashboard'); return false;">
+            <i class="fas fa-home"></i>
+            <span data-i18n="home">Home</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showSection('myEvents'); return false;">
+            <i class="fas fa-calendar-check"></i>
+            <span data-i18n="events">Events</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showSection('newEvent'); return false;">
+            <i class="fas fa-plus-circle"></i>
+            <span data-i18n="create">Create</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showSection('organisers'); return false;">
+            <i class="fas fa-users"></i>
+            <span data-i18n="organisers">Organisers</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showSection('payments'); return false;">
+            <i class="fas fa-wallet"></i>
+            <span data-i18n="wallet">Wallet</span>
+        </a>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script> 
+    <script src="js/reviews.js"></script> 
+    <script src="js/auth.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/organisers.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/payments.js"></script>
+    <script src="js/certificates.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/enhanced-certificates.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

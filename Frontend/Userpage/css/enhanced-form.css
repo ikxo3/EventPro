@@ -1,0 +1,54 @@
+/* Enhanced Forms Styles */
+.form-field {
+    transition: all 0.3s;
+    border: 1px solid transparent;
+}
+
+.form-field:hover {
+    border-color: #667eea;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+}
+
+.field-options {
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Payment Styles */
+.payment-method-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.payment-method-card:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+}
+
+.payment-method-card.selected {
+    border-color: #10b981;
+    background: #10b98120;
+}
+
+.earnings-badge {
+    background: #fbbf2420;
+    color: #fbbf24;
+    padding: 5px 10px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}

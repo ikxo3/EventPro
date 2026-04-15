@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Email - Event Pro</title>
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f8fafc;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #034091 0%, #09997a 100%);
+            padding: 30px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        .logo i {
+            margin-right: 8px;
+        }
+        .content {
+            padding: 30px;
+        }
+        h2 {
+            color: #034091;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .code {
+            background: #f1f5f9;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+        .code span {
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: #034091;
+            font-family: monospace;
+        }
+        .expiry {
+            color: #f59e0b;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #034091 0%, #09997a 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+        .footer {
+            background: #f8fafc;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .warning {
+            background: #fffbeb;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #92400e;
+            margin: 20px 0;
+        }
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img style = "width: 50px; border-radius: 20px;"src="https://k-mie.netlify.app/image/me/logo.png" alt="logo"> Event Pro
+            </div>
+        </div>
+        
+        <div class="content">
+            <h2>Verify Your Email</h2>
+            <p>Hello,</p>
+            <p>Thank you for registering with <strong>Event Pro</strong>. Use the code below to verify your email:</p>
+            
+            <div class="code">
+                <span>{{ code }}</span>
+            </div>
+            <div class="expiry">
+                ⏱️ Expires in 15 minutes
+            </div>
+            
+            <div class="warning">
+                🔒 Never share this code with anyone.
+            </div>
+            
+            <hr>
+            
+            <p style="font-size: 13px; color: #64748b;">
+                If you didn't create an account, please ignore this email.
+            </p>
+        </div>
+        
+        <div class="footer">
+            © 2026 Event Pro - Making events memorable
+        </div>
+    </div>
+</body>
+</html>

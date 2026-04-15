@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Pro | Smart Event Management Platform</title>
+    <!-- Fonts & Icons -->
+    <link rel="icon" type="image/png" href="../Landing page/images/logo/logo.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="../Landing page/css/style.css">
+   
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader-wrapper">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img style = "width: 70px;border-radius: 20px;"src="../Landing page/images/logo/logo.png" alt="">
+
+            <span>Event Pro</span>
+        </a>
+
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#features" class="nav-link">Features</a></li>
+            <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+            <li><a href="#team" class="nav-link">About Us</a></li> <!-- added team link -->
+            <li><a href="#roles" class="nav-link">Roles</a></li>
+            <li><a href="#pricing" class="nav-link">Pricing</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <a href="/login" class="btn btn-outline">
+                <i class="fas fa-user"></i> Login
+            </a>
+            <a href="/register" class="btn btn-primary btn-glow">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </a>
+            <div class="menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-logo">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Event Pro</span>
+            </div>
+            <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <ul class="mobile-menu-links">
+            <li><a href="#home" onclick="toggleMobileMenu()">Home</a></li>
+            <li><a href="#features" onclick="toggleMobileMenu()">Features</a></li>
+            <li><a href="#how-it-works" onclick="toggleMobileMenu()">How It Works</a></li>
+            <li><a href="#team" onclick="toggleMobileMenu()">About Us</a></li>
+            <li><a href="#roles" onclick="toggleMobileMenu()">Roles</a></li>
+            <li><a href="#pricing" onclick="toggleMobileMenu()">Pricing</a></li>
+            <li><a href="#contact" onclick="toggleMobileMenu()">Contact</a></li>
+        </ul>
+        
+        <div class="mobile-menu-buttons">
+            <a href="/login" class="btn btn-outline" style="border-color: var(--primary); color: var(--primary);">
+                <i class="fas fa-user"></i> Login
+            </a>
+            <a href="/register" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </a>
+        </div>
+    </div>
+    <div class="menu-overlay" id="menuOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="https://player.vimeo.com/external/371837433.sd.mp4?s=2369fd2d9b5c2e8c6f3a7b9f0b1c3d5e7f8a9b0c&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+
+        <div class="hero-content" data-aos="fade-up">
+            <div class="hero-badge" data-aos="fade-down">
+                <i class="fas fa-crown"></i> #1 Event Management Platform
+            </div>
+            
+            <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+                Smart Event <span>Management</span><br>
+                Made Simple
+            </h1>
+            
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="400">
+                Connect with professional organisers, manage registrations, and create unforgettable events with our all-in-one platform
+            </p>
+
+            <div class="hero-stats" data-aos="fade-up" data-aos-delay="600">
+                <div class="stat-item">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Events Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Verified Organisers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+
+            <div class="hero-cta" data-aos="fade-up" data-aos-delay="800">
+                <a href="/register" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> Get Started Free
+                </a>
+                <a href="#demo" class="btn btn-outline">
+                    <i class="fas fa-play"></i> Watch Demo
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator" onclick="scrollToFeatures()">
+            <span>Scroll to explore</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+<!-- Recent Events Section (Alternative to Partners) -->
+<section class="recent-events" data-aos="fade-up" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); padding: 5rem 5%;">
+    <div class="section-header">
+        <h2 class="section-title">xxxxxXxxxxx</h2>
+        <p class="section-subtitle">******************************</p>
+    </div>
+    
+</section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">Powerful Features</h2>
+            <p class="section-subtitle">Everything you need to manage successful events in one place</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card" data-aos="flip-right" data-aos-delay="200">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Smart Organiser Matching</h3>
+                <p>AI-powered system suggests the best organisers based on your requirements and their ratings</p>
+                <a href="#" class="feature-link">
+                    Learn More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="feature-card" data-aos="flip-right" data-aos-delay="300">
+                <div class="feature-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <h3>QR Check-in System</h3>
+                <p>Digital attendance tracking with unique QR codes and real-time statistics</p>
+                <a href="#" class="feature-link">
+                    Learn More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="feature-card" data-aos="flip-right" data-aos-delay="400">
+                <div class="feature-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h3>Secure Payments</h3>
+                <p>Digital wallet with 3% platform fee, ensuring safe transactions for all parties</p>
+                <a href="#" class="feature-link">
+                    Learn More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="feature-card" data-aos="flip-right" data-aos-delay="500">
+                <div class="feature-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>Custom Forms</h3>
+                <p>Create registration forms with custom fields, perfect for any type of event</p>
+                <a href="#" class="feature-link">
+                    Learn More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="feature-card" data-aos="flip-right" data-aos-delay="600">
+                <div class="feature-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3>Certificate Designer</h3>
+                <p>Built-in Mini Canva to design professional certificates with drag & drop</p>
+                <a href="#" class="feature-link">
+                    Learn More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="feature-card" data-aos="flip-right" data-aos-delay="700">
+                <div class="feature-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>Live Chat Rooms</h3>
+                <p>Real-time communication with organisers and attendees in dedicated chat rooms</p>
+                <a href="#" class="feature-link">
+                    Learn More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">How Event Pro Works</h2>
+            <p class="section-subtitle">Three simple steps to organize your perfect event</p>
+        </div>
+
+        <div class="steps-container">
+            <div class="step-item" data-aos="fade-right" data-aos-delay="200">
+                <div class="step-number">1</div>
+                <div class="step-icon">
+                    <i class="fas fa-calendar-plus"></i>
+                </div>
+                <h3>Create Event</h3>
+                <p>Set your event details, requirements, and budget</p>
+            </div>
+
+            <div class="step-item" data-aos="fade-up" data-aos-delay="400">
+                <div class="step-number">2</div>
+                <div class="step-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Choose Organisers</h3>
+                <p>Get smart suggestions or select manually from portfolios</p>
+            </div>
+
+            <div class="step-item" data-aos="fade-left" data-aos-delay="600">
+                <div class="step-number">3</div>
+                <div class="step-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>Launch & Manage</h3>
+                <p>Track attendance, communicate, and generate certificates</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT US / TEAM SECTION ==================== -->
+    <section class="team" id="team">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">Meet Our Team</h2>
+            <p class="section-subtitle">Passionate experts behind Event Pro</p>
+        </div>
+
+        <div class="team-grid">
+            <!-- card 2 -->
+            <div class="team-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="team-avatar">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3>Kadri MIE</h3>
+                <div class="team-role">CTO & Lead Developer</div>
+                <div class="team-bio">
+                    Full‑stack architect with a passion for seamless UX. Built the real‑time chat and QR check‑in systems.
+                </div>
+                <div class="team-social">
+                    <a href="https://github.com/ikxo3"><i class="fab fa-github"></i></a>
+                    <a href="https://dz.linkedin.com/in/mohammed-imad-eddine-kadri-76192b337"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="k-mie.netlify.app"><i class="fas fa-globe"></i></a>
+                </div>
+            </div>
+            <!-- card 1 -->
+            <div class="team-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="team-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>Rinas</h3>
+                <div class="team-role">Founder & CEO</div>
+                <div class="team-bio">
+                    10+ years in event tech. Visionary behind our smart matching algorithms. Previously led product at Eventbrite.
+                </div>
+                <div class="team-social">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- card 3 -->
+            <div class="team-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="team-avatar">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Slimani Walid</h3>
+                <div class="team-role">Unknow</div>
+                <div class="team-bio">
+                    Ensures every event runs smoothly. Expert in organiser verification and community growth.
+                </div>
+                <div class="team-social">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:Slimaniwalid780@gmail"><i class="fab fa-envelope"></i></a>
+                    <a href="+213562051921"><i class="fas fa-phone-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roles Section -->
+    <section class="roles" id="roles">
+        <div class="roles-background"></div>
+        
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">For Everyone</h2>
+            <p class="section-subtitle">Three integrated roles serving all parties</p>
+        </div>
+
+        <div class="roles-grid">
+            <div class="role-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="role-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>Client</h3>
+                <p>Event organizer looking for professionals</p>
+                <ul class="role-features">
+                    <li><i class="fas fa-check"></i> Unlimited events</li>
+                    <li><i class="fas fa-check"></i> Verified organisers</li>
+                    <li><i class="fas fa-check"></i> Custom registration forms</li>
+                    <li><i class="fas fa-check"></i> Digital attendance</li>
+                    <li><i class="fas fa-check"></i> Detailed analytics</li>
+                </ul>
+                <a href="/register?role=user" class="btn btn-outline">Join as Client</a>
+            </div>
+
+            <div class="role-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="role-icon">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h3>Organiser</h3>
+                <p>Photographer, host, caterer, or any event pro</p>
+                <ul class="role-features">
+                    <li><i class="fas fa-check"></i> Professional portfolio</li>
+                    <li><i class="fas fa-check"></i> Receive job offers</li>
+                    <li><i class="fas fa-check"></i> Guaranteed payments</li>
+                    <li><i class="fas fa-check"></i> Build reputation</li>
+                    <li><i class="fas fa-check"></i> Unlimited opportunities</li>
+                </ul>
+                <a href="/register?role=organiser" class="btn btn-outline">Join as Organiser</a>
+            </div>
+
+            <div class="role-card" data-aos="zoom-in" data-aos-delay="600">
+                <div class="role-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3>Admin</h3>
+                <p>Platform management and supervision</p>
+                <ul class="role-features">
+                    <li><i class="fas fa-check"></i> User management</li>
+                    <li><i class="fas fa-check"></i> Payment verification</li>
+                    <li><i class="fas fa-check"></i> Quality control</li>
+                    <li><i class="fas fa-check"></i> Comprehensive reports</li>
+                    <li><i class="fas fa-check"></i> Dispute resolution</li>
+                </ul>
+                <a href="/admin" class="btn btn-outline">Admin Portal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-calendar-check"></i>
+                <div class="number" data-count="5000">5000+</div>
+                <div class="label">Events Completed</div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-users"></i>
+                <div class="number" data-count="1000">1000+</div>
+                <div class="label">Verified Organisers</div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-smile"></i>
+                <div class="number" data-count="98">98%</div>
+                <div class="label">Client Satisfaction</div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-headset"></i>
+                <div class="number">24/7</div>
+                <div class="label">Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">What Our Clients Say</h2>
+            <p class="section-subtitle">Real stories from real people</p>
+        </div>
+
+        <div class="testimonials-slider">
+            <div class="testimonials-track" id="testimonialsTrack">
+                <div class="testimonial-card">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                    <div class="testimonial-content">
+                        "Event Pro transformed how I organize conferences. The smart organiser matching saved me hours of work. Highly recommended!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JD</div>
+                        <div class="author-info">
+                            <h4>Ali</h4>
+                            <p>Conference Organizer</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                    <div class="testimonial-content">
+                        "As a photographer, this platform helped me get amazing opportunities. The payment system is secure and reliable."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SW</div>
+                        <div class="author-info">
+                            <h4>Madani</h4>
+                            <p>Professional Photographer</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                    <div class="testimonial-content">
+                        "The built-in certificate designer is a game-changer! I create professional certificates in minutes. Amazing platform!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div class="author-info">
+                            <h4>sara</h4>
+                            <p>Workshop Facilitator</p>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-controls">
+                <div class="slider-arrow" onclick="slideTestimonials(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="slider-dots" id="sliderDots">
+                    <span class="slider-dot active"></span>
+                    <span class="slider-dot"></span>
+                    <span class="slider-dot"></span>
+                </div>
+                <div class="slider-arrow" onclick="slideTestimonials(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <!-- CTA Section -->
+    <section class="cta" id="demo">
+        <h2 data-aos="fade-up">Ready to organize your next event?</h2>
+        <p data-aos="fade-up" data-aos-delay="100">
+            Join thousands of satisfied users who trust Event Pro
+        </p>
+        <div class="cta-buttons" data-aos="fade-up" data-aos-delay="200">
+            <a href="/register" class="btn btn-primary btn-glow">
+                <i class="fas fa-user-plus"></i> Create Free Account
+            </a>
+            <a href="#demo" class="btn btn-outline">
+                <i class="fas fa-play"></i> Watch Demo
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Event Pro</span>
+                </div>
+                <p>
+                    The ultimate event management platform connecting clients with professional organisers. Secure payments, smart matching, and complete event management tools.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#features"><i class="fas fa-chevron-right"></i> Features</a></li>
+                    <li><a href="#how-it-works"><i class="fas fa-chevron-right"></i> How It Works</a></li>
+                    <li><a href="#team"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#roles"><i class="fas fa-chevron-right"></i> Roles</a></li>
+                    <li><a href="#pricing"><i class="fas fa-chevron-right"></i> Pricing</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Organisers</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Join as Organiser</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Portfolio Tips</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Payment Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Rating System</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Training</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <p>Subscribe for updates and exclusive offers</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); subscribeNewsletter()">
+                    <input type="email" class="newsletter-input" placeholder="Your email" required>
+                    <button type="submit" class="newsletter-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Event Pro. All rights reserved. Made with Rinas</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+   <script src="../Landing page/js/script.js"></script>
+</body>
+</html>
